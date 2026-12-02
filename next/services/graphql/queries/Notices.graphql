@@ -37,7 +37,7 @@ fragment LatestNoticesQuery on Query {
   latestNotices: notices(
     locale: $locale
     pagination: { limit: 4, start: 0 }
-    sort: "publishedAt:desc"
+    sort: "createdAt:desc"
   ) {
     ...NoticeListingEntity
   }
@@ -61,7 +61,7 @@ query Notices($locale: I18NLocaleCode!, $limit: Int, $start: Int) {
   notices_connection(
     locale: $locale
     pagination: { limit: $limit, start: $start }
-    sort: "publishedAt:desc"
+    sort: "createdAt:desc"
   ) {
     nodes {
       ...NoticeListingEntity
@@ -81,7 +81,7 @@ query NoticeBySlug($slug: String!, $locale: I18NLocaleCode!) {
 query OpeningHoursChangeNotices($locale: I18NLocaleCode!) {
   notices(
     filters: { isCurrentChangeInOpeningHours: { eq: true } }
-    sort: "publishedAt:desc"
+    sort: "createdAt:desc"
     pagination: { limit: -1 }
     locale: $locale
   ) {

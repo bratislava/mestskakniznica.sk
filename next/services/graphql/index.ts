@@ -10733,7 +10733,7 @@ export const LatestNoticesQueryFragmentDoc = gql`
     latestNotices: notices(
       locale: $locale
       pagination: { limit: 4, start: 0 }
-      sort: "publishedAt:desc"
+      sort: "createdAt:desc"
     ) {
       ...NoticeListingEntity
     }
@@ -11076,7 +11076,7 @@ export const BlogPostsDocument = gql`
     $locale: I18NLocaleCode!
     $limit: Int
     $start: Int
-    $sort: String = "publishedAt:desc"
+    $sort: String = "createdAt:desc"
   ) {
     blogPosts_connection(
       locale: $locale
@@ -11227,7 +11227,7 @@ export const HomePageDocument = gql`
     }
     promotedNews: notices(
       locale: $locale
-      sort: "publishedAt:desc"
+      sort: "createdAt:desc"
       filters: { promoted: { eq: true } }
     ) {
       ...NoticeListingEntity
@@ -11275,7 +11275,7 @@ export const NoticesDocument = gql`
     notices_connection(
       locale: $locale
       pagination: { limit: $limit, start: $start }
-      sort: "publishedAt:desc"
+      sort: "createdAt:desc"
     ) {
       nodes {
         ...NoticeListingEntity
@@ -11299,7 +11299,7 @@ export const OpeningHoursChangeNoticesDocument = gql`
   query OpeningHoursChangeNotices($locale: I18NLocaleCode!) {
     notices(
       filters: { isCurrentChangeInOpeningHours: { eq: true } }
-      sort: "publishedAt:desc"
+      sort: "createdAt:desc"
       pagination: { limit: -1 }
       locale: $locale
     ) {

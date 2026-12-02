@@ -119,8 +119,10 @@ const config = {
         {
           // Meilisearch doesn't support filtering dates as ISO strings, therefore we convert it to UNIX timestamp to
           // use (number) filters.
-          // Transforming publishedAt to addedAtTimestamp to be able to use the same sort as for Disclosures.
-          addedAtTimestamp: entry.publishedAt ? new Date(entry.publishedAt).getTime() : undefined,
+          // Transforming createdAt to addedAtTimestamp to be able to use the same sort as for Disclosures.
+          // `createdAt`, as in Strapi 5 `publishedAt` changes on every publish. Strapi introduced an attribute
+          // firstPublishedAt, but right now it is still experimental. (https://docs.strapi.io/cms/features/draft-and-publish)
+          addedAtTimestamp: entry.createdAt ? new Date(entry.createdAt).getTime() : undefined,
         }
       ),
   },

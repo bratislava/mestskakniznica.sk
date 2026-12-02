@@ -85,7 +85,7 @@ query HomePage($locale: I18NLocaleCode!) {
   }
   promotedNews: notices(
     locale: $locale
-    sort: "publishedAt:desc"
+    sort: "createdAt:desc"
     filters: { promoted: { eq: true } }
   ) {
     ...NoticeListingEntity

@@ -79,7 +79,7 @@ query BlogPosts(
   $locale: I18NLocaleCode!
   $limit: Int
   $start: Int
-  $sort: String = "publishedAt:desc"
+  $sort: String = "createdAt:desc"
 ) {
   blogPosts_connection(
     locale: $locale
