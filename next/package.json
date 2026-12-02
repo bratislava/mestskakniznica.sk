@@ -44,7 +44,7 @@
     "lodash": "4.18.1",
     "mailgun.js": "14.1.0",
     "mapbox-gl": "3.24.0",
-    "meilisearch": "0.30.0",
+    "meilisearch": "0.63.0",
     "next": "16.4.6",
     "next-i18next": "16.0.7",
     "next-plausible": "3.12.5",
