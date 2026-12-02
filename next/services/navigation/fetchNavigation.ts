@@ -3,6 +3,7 @@ import { client } from '@/services/graphql/gql'
 import { getContentTypePathPrefixesMap } from '@/services/navigation/getContentTypePathPrefixesMap'
 import { parseTopLevelPages } from '@/services/navigation/parseTopLevelPages'
 import { NavigationConfig, NavigationObject } from '@/services/navigation/typesNavigation'
+import { isDefined } from '@/utils/isDefined'
 
 let cache: {
   timestamp: number
@@ -15,9 +16,15 @@ const { locales } = (i18nextConfig as { i18n: { locales: string[] } }).i18n
 const fetchNonCachedNavigation = async (): Promise<NavigationObject> => {
   const localeNavigations = await Promise.all(
     locales.map(async (locale) => {
-      const { topLevelPages } = await client.Navigation({ locale })
+      const { topLevelPages, pagesWithDraftParent } = await client.Navigation({ locale })
 
-      const { pagePathsMap } = parseTopLevelPages(topLevelPages)
+      // Published pages whose parent is unpublished, see the `Navigation` query.
+      const pageIdsWithDraftParent = new Set(
+        pagesWithDraftParent.filter(isDefined).map((page) => page.documentId),
+      )
+      const { pagePathsMap } = parseTopLevelPages(
+        topLevelPages.filter((page) => page && !pageIdsWithDraftParent.has(page.documentId)),
+      )
       const { contentTypePathPrefixesMap } = getContentTypePathPrefixesMap(locale)
 
       return [locale, { pagePathsMap, contentTypePathPrefixesMap }] as const

@@ -7323,6 +7323,7 @@ export type NavigationQuery = {
       } | null>
     } | null>
   } | null>
+  pagesWithDraftParent: Array<{ __typename?: 'Page'; documentId: string } | null>
 }
 
 export type GeneralQueryVariables = Exact<{
@@ -11156,8 +11157,20 @@ export const EventStaticPathsDocument = gql`
 `
 export const NavigationDocument = gql`
   query Navigation($locale: I18NLocaleCode!) {
-    topLevelPages: pages(filters: { parentPage: { documentId: { eq: null } } }, locale: $locale) {
+    topLevelPages: pages(
+      filters: { parentPage: { documentId: { eq: null } } }
+      locale: $locale
+      pagination: { limit: -1 }
+    ) {
       ...PageEntityChildPages
+    }
+    pagesWithDraftParent: pages(
+      status: DRAFT
+      filters: { parentPage: { documentId: { notNull: true } } }
+      locale: $locale
+      pagination: { limit: -1 }
+    ) {
+      documentId
     }
   }
   ${PageEntityChildPagesFragmentDoc}
