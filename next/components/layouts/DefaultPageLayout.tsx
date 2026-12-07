@@ -46,7 +46,7 @@ const DefaultPageLayout = ({ children, title, seo, defaultMetaDescription }: IPr
             href={
               entity.locale === 'sk'
                 ? (getPathForEntity(entity) ?? '#')
-                : `/${entity.locale}${getPathForEntity(entity)}`
+                : `/${entity.locale}${getPathForEntity(entity) ?? '#'}`
             }
           />
         ))}
